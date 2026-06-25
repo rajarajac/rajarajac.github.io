@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raja Raja Chozhan Velayutham — Solutions Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --bg2:       #161b22;
+      --bg3:       #1c2128;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --text-muted:#8b949e;
+      --blue:      #58a6ff;
+      --teal:      #1abc9c;
+      --purple:    #bc8cff;
+      --radius:    10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo { font-weight: 700; font-size: 1rem; color: var(--blue); letter-spacing: .5px; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: .85rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 5rem 1.5rem; max-width: 860px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: .5rem;
+    }
+    h2.section-title {
+      font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border); padding-bottom: .75rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 88vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 4rem; padding-bottom: 4rem;
+    }
+    .hero-eyebrow {
+      font-size: .8rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: .75rem;
+    }
+    .hero-name {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 800; line-height: 1.1;
+      background: linear-gradient(135deg, var(--text) 0%, var(--blue) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .5rem;
+    }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 400; color: var(--text-muted);
+      max-width: 640px; margin-bottom: 1.5rem;
+    }
+    .hero-location {
+      display: flex; align-items: center; gap: .4rem;
+      color: var(--text-muted); font-size: .85rem; margin-bottom: 2rem;
+    }
+    .hero-contacts {
+      display: flex; flex-wrap: wrap; gap: .75rem;
+    }
+    .hero-contacts a {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: .45rem 1rem; border-radius: 6px;
+      font-size: .85rem; font-weight: 500; color: var(--text);
+      transition: border-color .2s, background .2s;
+    }
+    .hero-contacts a:hover {
+      border-color: var(--blue); background: var(--bg3); text-decoration: none;
+    }
+    .hero-contacts svg { flex-shrink: 0; }
+
+    /* ── ABOUT ── */
+    #about p {
+      color: var(--text-muted); font-size: .95rem; max-width: 720px;
+      line-height: 1.8; margin-bottom: 1rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .skill-pill {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: .35rem .9rem; border-radius: 20px;
+      font-size: .8rem; font-weight: 500; color: var(--text-muted);
+      transition: border-color .2s, color .2s;
+    }
+    .skill-pill:hover { border-color: var(--teal); color: var(--teal); }
+    .skill-pill.featured { border-color: var(--blue); color: var(--blue); }
+
+    /* ── EXPERIENCE TIMELINE ── */
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 2px; height: calc(100% - 8px);
+      background: linear-gradient(to bottom, var(--blue), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -1.5rem; top: 6px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--blue);
+    }
+    .timeline-item:first-child::before { background: var(--blue); }
+    .exp-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem;
+      transition: border-color .2s;
+    }
+    .exp-card:hover { border-color: var(--blue); }
+    .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .3rem; }
+    .exp-role { font-weight: 600; font-size: 1rem; color: var(--text); }
+    .exp-date { font-size: .78rem; color: var(--teal); font-weight: 500; white-space: nowrap; }
+    .exp-company { font-size: .88rem; color: var(--blue); margin-bottom: .1rem; }
+    .exp-location { font-size: .78rem; color: var(--text-muted); margin-bottom: .75rem; }
+    .exp-client {
+      display: inline-block;
+      font-size: .75rem; font-weight: 600; letter-spacing: .5px;
+      background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.25);
+      color: var(--blue); padding: .15rem .6rem; border-radius: 4px;
+      margin-bottom: .75rem;
+    }
+    .exp-bullets { padding-left: 1.1rem; }
+    .exp-bullets li { font-size: .85rem; color: var(--text-muted); margin-bottom: .4rem; line-height: 1.6; }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; gap: 1rem; }
+    .edu-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    }
+    .edu-card:first-child { border-color: var(--teal); }
+    .edu-degree { font-weight: 600; font-size: .95rem; margin-bottom: .15rem; }
+    .edu-school { font-size: .85rem; color: var(--blue); }
+    .edu-year { font-size: .78rem; color: var(--teal); white-space: nowrap; font-weight: 500; }
+
+    /* ── CERTS & AWARDS ── */
+    .ca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .ca-grid { grid-template-columns: 1fr; } }
+    .ca-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      display: flex; gap: .75rem; align-items: flex-start;
+    }
+    .ca-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: .1rem; }
+    .ca-label { font-size: .6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: .15rem; }
+    .ca-label.cert { color: var(--blue); }
+    .ca-label.award { color: var(--purple); }
+    .ca-title { font-size: .88rem; font-weight: 500; color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2.5rem 1.5rem;
+      color: var(--text-muted); font-size: .82rem;
+    }
+    footer .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: .75rem; }
+    footer .footer-links a { color: var(--text-muted); font-size: .82rem; }
+    footer .footer-links a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links li:nth-child(n+4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">RRC</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certs</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Hello, I'm</p>
+    <h1 class="hero-name">Raja Raja Chozhan<br>Velayutham</h1>
+    <p class="hero-title">
+      Aspiring Solutions Architect &nbsp;·&nbsp; 15+ Years Full-Stack Engineering &nbsp;·&nbsp;
+      Angular &bull; Spring Boot &bull; Node.js &bull; Domain-Driven Microservices &bull; RAG &bull; DevSecOps
+    </p>
+    <div class="hero-location">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Dawsonville, Georgia, United States
+    </div>
+    <div class="hero-contacts">
+      <a href="https://www.linkedin.com/in/rajarajac/" target="_blank" rel="noopener">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Summary</h2>
+    <p>
+      I'm an aspiring Solutions Architect with 14+ years of hands-on full-stack engineering experience,
+      specializing in designing and delivering enterprise-scale, high-performance systems for Fortune 500
+      organizations in healthcare and insurance.
+    </p>
+    <p>
+      Throughout my career, I've led complex modernization initiatives, evolving legacy monolithic applications
+      into domain-driven microservices architectures using Spring Boot, Node.js, and Angular micro-frontends.
+      I've architected RAG-powered AI virtual assistants and intelligent search solutions that blend generative
+      AI with enterprise knowledge bases, dramatically improving user experience and operational efficiency.
+      Additional highlights include seamless migrations of enterprise content management systems
+      (Oracle UCM → Kontent.ai), implementation of distributed caching strategies, and robust performance
+      monitoring with Datadog and Splunk — all while embedding DevSecOps practices to ensure security,
+      compliance, and reliability from day one.
+    </p>
+    <p>
+      As a technical leader, I've defined multi-year roadmaps, guided distributed Agile teams, and delivered
+      scalable, resilient platforms that drive business value. Now actively transitioning into a dedicated
+      Solutions Architect role to leverage my deep full-stack foundation, architectural mindset, and passion
+      for AI-enabled, secure systems.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+      <span class="skill-pill featured">System Architecture</span>
+      <span class="skill-pill featured">Enterprise Architecture</span>
+      <span class="skill-pill featured">DevSecOps</span>
+      <span class="skill-pill featured">Angular</span>
+      <span class="skill-pill featured">Spring Boot</span>
+      <span class="skill-pill featured">Node.js</span>
+      <span class="skill-pill featured">Microservices</span>
+      <span class="skill-pill featured">RAG / Generative AI</span>
+      <span class="skill-pill">Domain-Driven Design</span>
+      <span class="skill-pill">Micro-Frontends</span>
+      <span class="skill-pill">Oracle WebCenter Portal</span>
+      <span class="skill-pill">Oracle ADF</span>
+      <span class="skill-pill">Oracle Coherence</span>
+      <span class="skill-pill">Kontent.ai</span>
+      <span class="skill-pill">Redis</span>
+      <span class="skill-pill">Datadog</span>
+      <span class="skill-pill">Splunk</span>
+      <span class="skill-pill">Okta / OIDC / PKCE</span>
+      <span class="skill-pill">Ping Identity</span>
+      <span class="skill-pill">IBM Watson</span>
+      <span class="skill-pill">Java</span>
+      <span class="skill-pill">TypeScript</span>
+      <span class="skill-pill">REST APIs</span>
+      <span class="skill-pill">Agile / JIRA</span>
+      <span class="skill-pill">508 Accessibility</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+
+      <!-- Elevance Health - Senior 2023 -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Engineer Senior</span>
+            <span class="exp-date">Feb 2023 – Present</span>
+          </div>
+          <div class="exp-company">Elevance Health</div>
+          <div class="exp-location">Atlanta, Georgia, United States &nbsp;·&nbsp; 3 yrs 5 mos</div>
+          <ul class="exp-bullets">
+            <li>Led distributed Agile teams in modernization of enterprise platforms; defined technical roadmaps with IT and product owners for mission-critical systems.</li>
+            <li>Spearheaded transformation of the <strong>"Pulse"</strong> Employee Engagement Portal from legacy JSPX to Angular-based micro-frontend architecture.</li>
+            <li>Directed evolution of IBM Watson virtual assistants and IntraFind search into advanced <strong>RAG-powered AI solutions</strong>, enhancing accuracy and employee productivity.</li>
+            <li>Architected and executed migration of enterprise content management from <strong>Oracle UCM → Kontent.ai</strong>, streamlining authoring workflows and reducing operational complexity.</li>
+            <li>Implemented comprehensive performance monitoring and proactive alerting using <strong>Datadog and Splunk</strong> across production environments.</li>
+            <li>Orchestrated secure cutover migration from <strong>Ping Identity → Okta</strong> implementing OIDC Authorization Code flow with PKCE for the Pulse portal and mobile app.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Elevance Health - Senior 2018 -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Engineer Senior</span>
+            <span class="exp-date">Sep 2018 – Jan 2023</span>
+          </div>
+          <div class="exp-company">Elevance Health</div>
+          <div class="exp-location">Norfolk, Virginia, United States &nbsp;·&nbsp; 4 yrs 5 mos</div>
+          <ul class="exp-bullets">
+            <li>Led full architecture transformation of the award-winning <strong>Pulse intranet portal</strong> — migrating to modular, responsive architecture with Oracle Coherence distributed caching, restoring SLAs to within 5 seconds.</li>
+            <li>Spearheaded cache and performance engineering; refactored legacy codebases and conducted in-depth monitoring with Java Mission Control.</li>
+            <li>Designed and developed the <strong>Hire-Now</strong> hiring manager portal integrating Taleo, PeopleSoft, Montage, HireRight, and Oracle WebCenter Content.</li>
+            <li>Built the Digital Technology Shout-out &amp; Engagement site and OMPTA business portal, including content migrations from WebCenter Content 10gR3 → 12c.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Infosys - Tech Analyst 2017 @ Elevance -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Technology Analyst US</span>
+            <span class="exp-date">Jun 2017 – Sep 2018</span>
+          </div>
+          <div class="exp-company">Infosys</div>
+          <div class="exp-location">Norfolk, Virginia, United States &nbsp;·&nbsp; 1 yr 4 mos</div>
+          <span class="exp-client">Client: Elevance Health (Anthem)</span>
+          <ul class="exp-bullets">
+            <li>Led implementation of the "Pulse" Employee Engagement Portal using Oracle WebCenter Portal and Content (UCM) suite, including multi-version content migrations.</li>
+            <li>Architected and deployed distributed caching solutions with <strong>Oracle Coherence</strong>, enhancing portal performance, scalability and reliability.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Infosys - Tech Analyst 2016 @ Darden -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Technology Analyst US</span>
+            <span class="exp-date">May 2016 – May 2017</span>
+          </div>
+          <div class="exp-company">Infosys</div>
+          <div class="exp-location">Orlando, Florida, United States &nbsp;·&nbsp; 1 yr 1 mo</div>
+          <span class="exp-client">Client: Darden Restaurants</span>
+          <ul class="exp-bullets">
+            <li>Designed and implemented the <strong>"KrowD"</strong> Employee Engagement Portal using Oracle WebCenter technologies.</li>
+            <li>Modernized legacy JSPX server-side rendering to Angular SPA architecture, delivering richer UX and faster load times.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Infosys - Tech Analyst India -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Technology Analyst</span>
+            <span class="exp-date">Oct 2014 – Apr 2016</span>
+          </div>
+          <div class="exp-company">Infosys</div>
+          <div class="exp-location">Chennai, Tamil Nadu, India &nbsp;·&nbsp; 1 yr 7 mos</div>
+          <span class="exp-client">Client: Darden Restaurants</span>
+          <ul class="exp-bullets">
+            <li>Designed and implemented the "KrowD" Employee Engagement Portal using Oracle WebCenter and related technologies.</li>
+            <li>Modernized legacy JSPX rendering to Angular SPA architecture.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Infosys - Senior Systems Engineer -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Senior Systems Engineer</span>
+            <span class="exp-date">Oct 2013 – Sep 2014</span>
+          </div>
+          <div class="exp-company">Infosys</div>
+          <div class="exp-location">Chennai Area, India &nbsp;·&nbsp; 1 yr</div>
+          <span class="exp-client">Client: Darden Restaurants</span>
+          <ul class="exp-bullets">
+            <li>Contributed to the design and implementation of the "KrowD" Employee Engagement Portal.</li>
+            <li>Supported JSPX → Angular modernization initiative.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Infosys - Systems Engineer -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Systems Engineer</span>
+            <span class="exp-date">Oct 2011 – Sep 2013</span>
+          </div>
+          <div class="exp-company">Infosys</div>
+          <div class="exp-location">Chennai Area, India &nbsp;·&nbsp; 2 yrs</div>
+          <span class="exp-client">Client: Darden Restaurants</span>
+          <ul class="exp-bullets">
+            <li>Developed features for the "KrowD" Employee Engagement Portal using Oracle WebCenter technologies.</li>
+            <li>Participated in JSPX → Angular SPA modernization efforts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Infosys - Trainee -->
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-role">Systems Engineer Trainee</span>
+            <span class="exp-date">Jun 2011 – Sep 2011</span>
+          </div>
+          <div class="exp-company">Infosys</div>
+          <div class="exp-location">Mysuru Area, India &nbsp;·&nbsp; 4 mos</div>
+          <ul class="exp-bullets">
+            <li>Completed Infosys Foundation Program at Global Education Center, Mysore with <strong>4.5/5 CGPA</strong> — foundational training in full-stack technologies, software engineering principles and professional skills.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Academic</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">B.Tech, Information Technology</div>
+          <div class="edu-school">Adhiyamaan College of Engineering, Hosur</div>
+        </div>
+        <div class="edu-year">2007 – 2011</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Higher Secondary (11th &amp; 12th)</div>
+          <div class="edu-school">Jawahar Matriculation Higher Secondary School, Neyveli</div>
+        </div>
+        <div class="edu-year">2005 – 2007</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Primary &amp; Secondary School</div>
+          <div class="edu-school">Seventh Day Adventist Higher Secondary School, Neyveli</div>
+        </div>
+        <div class="edu-year">1993 – 2005</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & AWARDS -->
+  <section id="certifications">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Certifications &amp; Awards</h2>
+    <div class="ca-grid">
+      <div class="ca-card">
+        <div class="ca-icon">🏅</div>
+        <div>
+          <div class="ca-label cert">Certification</div>
+          <div class="ca-title">Oracle ADF 12c Certified Implementation Specialist</div>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-icon">🏅</div>
+        <div>
+          <div class="ca-label cert">Certification</div>
+          <div class="ca-title">Redis Enterprise Admin</div>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-icon">⭐</div>
+        <div>
+          <div class="ca-label award">Award</div>
+          <div class="ca-title">Motivation Award</div>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-icon">⭐</div>
+        <div>
+          <div class="ca-label award">Award</div>
+          <div class="ca-title">Rising Star Award</div>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-icon">⭐</div>
+        <div>
+          <div class="ca-label award">Award</div>
+          <div class="ca-title">Dynamo Award</div>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-icon">⭐</div>
+        <div>
+          <div class="ca-label award">Award</div>
+          <div class="ca-title">One Anthem VIA (Values in Action)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/rajarajac/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/rajarajac" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>© 2025 Raja Raja Chozhan Velayutham. Built with ♥ and plain HTML.</p>
+  </footer>
+
+</body>
+</html>
